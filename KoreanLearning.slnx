@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/KoreanLearning.Api.Tests/KoreanLearning.Api.Tests.csproj" />
+    <Project Path="backend/KoreanLearning.Api/KoreanLearning.Api.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,6 @@
+@KoreanLearning.Api_HostAddress = http://localhost:5161
+
+GET {{KoreanLearning.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;1,500&display=swap');
+
+:root {
+  --paper: #f7f2e8;
+  --paper-deep: #efe7d8;
+  --ink: #25312e;
+  --muted-text: #6d746f;
+  --accent: #c2442a;
+  --green: #315f51;
+  --green-soft: #e8f0e9;
+  --border: #dcd3c4;
+  --shadow: 0 1.4rem 4rem rgb(67 53 37 / 10%);
+  --display-font: 'Libre Franklin', 'Segoe UI', sans-serif;
+  --korean-font: 'Gowun Dodum', 'Malgun Gothic', sans-serif;
+  --body-font: 'Libre Franklin', 'Segoe UI', sans-serif;
+  --mono-font: Consolas, 'Courier New', monospace;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 5%, rgb(194 68 42 / 8%), transparent 27rem),
+    radial-gradient(circle at 95% 32%, rgb(49 95 81 / 8%), transparent 32rem),
+    var(--paper);
+  font: 400 16px/1.55 var(--body-font);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 20rem;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 20rem;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  padding: 0.58rem 0.9rem;
+  color: var(--ink);
+  font-weight: 700;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  cursor: pointer;
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+  box-shadow: 0 0.25rem 0.8rem rgb(67 53 37 / 10%);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.62rem 0.7rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+:focus-visible {
+  outline: 3px solid rgb(194 68 42 / 35%);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: white;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

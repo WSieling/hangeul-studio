@@ -1,0 +1,159 @@
+.save-entry-modal {
+  width: min(42rem, 100%);
+}
+
+.save-entry-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.save-entry-form__field {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.save-entry-form__field input,
+.save-entry-form__field textarea,
+.tag-input input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+}
+
+.save-entry-form__field textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.save-entry-form__field small,
+.field-help,
+.nonblocking-note {
+  margin: 0;
+  color: var(--muted-text);
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.save-entry-form__field small {
+  justify-self: end;
+}
+
+.field-error,
+.save-entry-form__error {
+  margin: 0;
+  color: #9b2f23;
+  font-size: 0.78rem;
+}
+
+.save-entry-form__confirmation {
+  margin: 0;
+  color: var(--green);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.translation-panel,
+.translation-replacement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: var(--green-soft);
+  border-radius: 0.6rem;
+}
+
+.translation-panel div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.translation-panel span,
+.translation-replacement span {
+  color: var(--muted-text);
+  font-size: 0.78rem;
+}
+
+.translation-replacement {
+  align-items: flex-start;
+  background: #fff8e8;
+}
+
+.tag-input {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.tag-input > label {
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.tag-input__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag-input__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.45rem;
+  color: var(--green);
+  font-size: 0.78rem;
+  background: var(--green-soft);
+  border-radius: 999px;
+}
+
+.tag-input__chip button {
+  padding: 0;
+  color: inherit;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+}
+
+.tag-input__suggestions {
+  z-index: 1;
+  max-height: 10rem;
+  margin: 0;
+  padding: 0.25rem;
+  overflow-y: auto;
+  list-style: none;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  box-shadow: 0 0.5rem 1rem rgb(51 45 35 / 12%);
+}
+
+.tag-input__suggestions li {
+  padding: 0.5rem;
+  cursor: pointer;
+  text-align: left;
+  background: transparent;
+  border-radius: 0.35rem;
+}
+
+.tag-input__suggestions li:hover,
+.tag-input__suggestions li[aria-selected='true'] {
+  background: var(--green-soft);
+}
+
+.save-entry-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}

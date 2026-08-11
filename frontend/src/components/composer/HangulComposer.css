@@ -1,0 +1,196 @@
+.hangul-composer {
+  --composer-accent: #3157a4;
+  --composer-border: #b8c1d1;
+  display: grid;
+  gap: 1rem;
+  max-width: 64rem;
+  color: #172033;
+}
+
+.hangul-composer fieldset {
+  margin: 0;
+  padding: 0.85rem;
+  border: 1px solid var(--composer-border);
+  border-radius: 0.65rem;
+}
+
+.hangul-composer .hangul-composer__stage--active {
+  border-color: var(--composer-accent);
+  box-shadow: 0 0 0 2px rgb(49 87 164 / 18%);
+}
+
+.hangul-composer__stage {
+  min-height: 12rem;
+}
+
+.hangul-composer__back {
+  margin-bottom: 0.75rem;
+  color: var(--composer-accent);
+  font-weight: 700;
+}
+
+.hangul-composer__preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.hangul-composer__preview span {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.6rem;
+  text-align: center;
+  border: 1px solid var(--composer-border);
+  border-radius: 0.5rem;
+}
+
+.hangul-composer__slot {
+  min-height: 1.6em;
+  font-size: 1.45rem;
+}
+
+.hangul-composer__message {
+  min-height: 1.5rem;
+  margin: 0;
+}
+
+.hangul-composer__message--error {
+  color: #a11b1b;
+  font-weight: 600;
+}
+
+.hangul-composer__key-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.25rem, 1fr));
+  gap: 0.45rem;
+}
+
+.hangul-composer button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.55rem;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--composer-border);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.hangul-composer button:hover:not(:disabled) {
+  border-color: var(--composer-accent);
+}
+
+.hangul-composer button:focus-visible,
+.hangul-composer textarea:focus-visible {
+  outline: 3px solid #f0a128;
+  outline-offset: 2px;
+}
+
+.hangul-composer button[aria-pressed='true'] {
+  color: #fff;
+  background: var(--composer-accent);
+  border-color: var(--composer-accent);
+}
+
+.hangul-composer button.hangul-composer__key--continuation {
+  border-color: #168143;
+  box-shadow: inset 0 0 0 2px #168143;
+}
+
+.hangul-composer button:disabled {
+  cursor: not-allowed;
+}
+
+.hangul-composer button span {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.hangul-composer button small {
+  display: block;
+  font-size: 0.7rem;
+}
+
+.hangul-composer__hint {
+  margin-top: 0;
+  font-size: 0.9rem;
+}
+
+.hangul-composer__editor {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.hangul-composer__editor textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.65rem;
+  resize: vertical;
+  font: inherit;
+  border: 1px solid var(--composer-border);
+  border-radius: 0.45rem;
+}
+
+.hangul-composer__editing-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.hangul-composer__editing-controls button:first-child {
+  color: #fff;
+  background: var(--composer-accent);
+  border-color: var(--composer-accent);
+}
+
+.translation-result-modal {
+  width: min(34rem, 100%);
+}
+
+.translation-result {
+  display: grid;
+  gap: 1rem;
+}
+
+.translation-result > div {
+  padding: 0.85rem 1rem;
+  background: var(--green-soft);
+  border-radius: 0.7rem;
+}
+
+.translation-result span {
+  color: var(--muted-text);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.translation-result p {
+  margin: 0.25rem 0 0;
+}
+
+.translation-result > div:first-child p {
+  color: var(--green);
+  font: 600 1.35rem/1.45 var(--korean-font);
+}
+
+.translation-result__english {
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.translation-result .translation-result__error {
+  color: #703228;
+  background: #fff5f1;
+}
+
+.translation-result__error button {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 32rem) {
+  .hangul-composer__preview {
+    grid-template-columns: 1fr;
+  }
+}

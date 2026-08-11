@@ -1,0 +1,64 @@
+.speech-controls {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.speech-controls h2,
+.speech-modal h3 {
+  margin: 0;
+}
+
+.speech-controls__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.speech-controls__icon-button {
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.45rem;
+  place-items: center;
+}
+
+.speech-controls__icon-button svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.speech-controls__icon-button svg path[d^="M7 5"],
+.speech-controls__icon-button svg path[d^="M6 6h"] {
+  fill: currentColor;
+  stroke: none;
+}
+
+.speech-controls__status {
+  min-height: 1.45rem;
+  margin: 0;
+  color: var(--muted-text, #5d6470);
+  font-size: 0.85rem;
+}
+
+.speech-modal__fields {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.speech-modal__fields label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.speech-modal__fields select,
+.speech-modal__fields input {
+  width: 100%;
+}
