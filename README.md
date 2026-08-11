@@ -1,5 +1,8 @@
 # Hangeul Studio
 
+This simple app was created by a new student of Korean to support learning both
+Hangeul and the Korean language.
+
 Hangeul Studio is a local Korean-learning application for composing Hangul syllables, listening with browser speech synthesis, and maintaining a personal vocabulary list. It consists of a React/TypeScript frontend, an ASP.NET Core API, and a local SQLite database.
 
 ## Prerequisites
@@ -18,7 +21,7 @@ npm --version
 ## Install and restore
 
 ```powershell
-Set-Location C:\Users\wosielin\korean
+Set-Location .\hangeul-studio
 dotnet restore .\KoreanLearning.slnx
 
 Set-Location .\frontend
@@ -35,7 +38,7 @@ The recommended launcher builds the React app into the ASP.NET Core server,
 starts the server, waits for its health endpoint, and opens the browser:
 
 ```powershell
-Set-Location C:\Users\wosielin\korean
+Set-Location .\hangeul-studio
 .\Start-HangeulStudio.ps1
 ```
 
@@ -54,7 +57,7 @@ PowerShell windows.
 ### 1. Start the backend
 
 ```powershell
-Set-Location C:\Users\wosielin\korean
+Set-Location .\hangeul-studio
 dotnet run --project .\backend\KoreanLearning.Api\KoreanLearning.Api.csproj --launch-profile http
 ```
 
@@ -63,7 +66,7 @@ The API listens at `http://localhost:5161`. Its health endpoint is `http://local
 ### 2. Start the frontend
 
 ```powershell
-Set-Location C:\Users\wosielin\korean\frontend
+Set-Location .\hangeul-studio\frontend
 npm run dev -- --host localhost --port 5173 --strictPort
 ```
 
@@ -176,7 +179,7 @@ only for the current visit to the page and resets after leaving or refreshing.
 With Hangeul Studio running, import `korean_current_vocab.md` using PowerShell 7:
 
 ```powershell
-Set-Location C:\Users\wosielin\korean
+Set-Location .\hangeul-studio
 pwsh -NoProfile -File .\Import-VocabularyMarkdown.ps1
 ```
 
@@ -205,7 +208,7 @@ browser.
 Vocabulary data is stored at:
 
 ```text
-C:\Users\wosielin\korean\backend\KoreanLearning.Api\App_Data\korean-learning.db
+backend\KoreanLearning.Api\App_Data\korean-learning.db
 ```
 
 The backend creates the directory, database, and schema automatically on startup. The database is ignored by Git and is not included in source control.
@@ -233,7 +236,7 @@ The next backend start creates an empty database. Resetting permanently removes 
 Run backend commands from the repository root:
 
 ```powershell
-Set-Location C:\Users\wosielin\korean
+Set-Location .\hangeul-studio
 dotnet build .\KoreanLearning.slnx
 dotnet test .\KoreanLearning.slnx
 ```
@@ -241,7 +244,7 @@ dotnet test .\KoreanLearning.slnx
 Run frontend commands from `frontend`:
 
 ```powershell
-Set-Location C:\Users\wosielin\korean\frontend
+Set-Location .\hangeul-studio\frontend
 npm run build
 npm test
 npm run lint
