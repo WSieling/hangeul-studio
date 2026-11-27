@@ -13,6 +13,11 @@ import {
 } from '../../practice'
 import { useSpeechPlayer } from '../../speech'
 import { SpeechControlsContent } from '../speech/SpeechControls'
+import {
+  SpeakingPractice,
+  type SpeechSessionFactory,
+} from './SpeakingPractice'
+import { AzureSpeechTranslationSession } from '../../speech'
 import './PracticePage.css'
 
 type QuestionOutcome = 'answering' | 'correct' | 'missed'
@@ -25,6 +30,7 @@ interface SessionStats {
 
 export interface PracticePageProps {
   random?: RandomSource
+  speechSessionFactory?: SpeechSessionFactory
 }
 
 const INITIAL_STATS: SessionStats = {
@@ -33,7 +39,52 @@ const INITIAL_STATS: SessionStats = {
   hintsUsed: 0,
 }
 
-export function PracticePage({ random = Math.random }: PracticePageProps) {
+export function PracticePage({
+  random = Math.random,
+  speechSessionFactory = () => new AzureSpeechTranslationSession(),
+}: PracticePageProps) {
+  const [mode, setMode] = useState<'choice' | 'speaking'>('choice')
+
+  return (
+    <section className="practice-page" aria-labelledby="practice-title">
+      <div className="page-intro practice-page__intro">
+        <div>
+          <p className="eyebrow">Recall · Listen · Speak</p>
+          <h1 id="practice-title">Practice</h1>
+          <p>Choose an exercise for your saved vocabulary.</p>
+        </div>
+        <div className="practice-mode" role="group" aria-label="Practice mode">
+          <button
+            type="button"
+            className={mode === 'choice' ? 'active' : ''}
+            aria-pressed={mode === 'choice'}
+            onClick={() => setMode('choice')}
+          >
+            Multiple choice
+          </button>
+          <button
+            type="button"
+            className={mode === 'speaking' ? 'active' : ''}
+            aria-pressed={mode === 'speaking'}
+            onClick={() => setMode('speaking')}
+          >
+            Speaking
+          </button>
+        </div>
+      </div>
+      {mode === 'choice' ? (
+        <MultipleChoicePractice random={random} />
+      ) : (
+        <SpeakingPractice
+          random={random}
+          sessionFactory={speechSessionFactory}
+        />
+      )}
+    </section>
+  )
+}
+
+function MultipleChoicePractice({ random }: Required<Pick<PracticePageProps, 'random'>>) {
   const player = useSpeechPlayer()
   const playerRef = useRef(player)
   playerRef.current = player
@@ -154,22 +205,14 @@ export function PracticePage({ random = Math.random }: PracticePageProps) {
   const uniqueMeaningCount = countUniqueMeanings(entries)
 
   return (
-    <section className="practice-page" aria-labelledby="practice-title">
-      <div className="page-intro practice-page__intro">
-        <div>
-          <p className="eyebrow">Recall · Listen</p>
-          <h1 id="practice-title">Practice</h1>
-          <p>Match each Hangul prompt to its English meaning.</p>
+    <>
+      {!loading && currentEntry && (
+        <div className="practice-stats practice-stats--choice" aria-label="Practice session statistics">
+          <span><strong>{stats.correct}</strong> Correct</span>
+          <span><strong>{stats.missed}</strong> Missed</span>
+          <span><strong>{stats.hintsUsed}</strong> Hints</span>
         </div>
-        {!loading && currentEntry && (
-          <div className="practice-stats" aria-label="Practice session statistics">
-            <span><strong>{stats.correct}</strong> Correct</span>
-            <span><strong>{stats.missed}</strong> Missed</span>
-            <span><strong>{stats.hintsUsed}</strong> Hints</span>
-          </div>
-        )}
-      </div>
-
+      )}
       {loading ? (
         <div className="practice-state" role="status">Loading practice vocabulary…</div>
       ) : loadError ? (
@@ -282,6 +325,6 @@ export function PracticePage({ random = Math.random }: PracticePageProps) {
           )}
         </div>
       ) : null}
-    </section>
+    </>
   )
 }

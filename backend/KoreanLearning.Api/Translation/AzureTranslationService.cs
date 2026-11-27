@@ -10,25 +10,17 @@ public sealed class AzureTranslationService(
 {
     public const string HttpClientName = "AzureTranslator";
 
-    private static readonly HashSet<string> PlaceholderValues = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "YOUR_KEY_HERE",
-        "YOUR_ENDPOINT_HERE",
-        "YOUR_REGION_HERE",
-        "REPLACE_ME",
-        "CHANGEME",
-        "<YOUR_KEY>",
-        "<YOUR_ENDPOINT>",
-        "<YOUR_REGION>"
-    };
-
     private readonly AzureTranslatorOptions _options = options.Value;
 
     public async Task<TranslationResult> TranslateKoreanToEnglishAsync(
         string text,
         CancellationToken cancellationToken)
     {
-        if (!TryGetConfiguration(out var endpoint, out var key, out var region))
+        if (!AzureServiceConfiguration.TryGetTranslator(
+            _options,
+            out var endpoint,
+            out var key,
+            out var region))
         {
             return new TranslationResult(
                 new TranslationResponse(
@@ -103,38 +95,6 @@ public sealed class AzureTranslationService(
                 "translation_invalid_response",
                 "Translation service returned an invalid response.");
         }
-    }
-
-    private bool TryGetConfiguration(
-        out Uri endpoint,
-        out string key,
-        out string? region)
-    {
-        key = Normalize(_options.Key) ?? string.Empty;
-        region = Normalize(_options.Region);
-        var endpointValue = Normalize(_options.Endpoint);
-
-        if (string.IsNullOrEmpty(key)
-            || endpointValue is null
-            || !Uri.TryCreate(
-                endpointValue.TrimEnd('/') + "/",
-                UriKind.Absolute,
-                out endpoint!)
-            || (endpoint.Scheme != Uri.UriSchemeHttps && endpoint.Scheme != Uri.UriSchemeHttp))
-        {
-            endpoint = null!;
-            return false;
-        }
-
-        return true;
-    }
-
-    private static string? Normalize(string? value)
-    {
-        var normalized = value?.Trim();
-        return string.IsNullOrEmpty(normalized) || PlaceholderValues.Contains(normalized)
-            ? null
-            : normalized;
     }
 
     private static TranslationResult UpstreamFailure(

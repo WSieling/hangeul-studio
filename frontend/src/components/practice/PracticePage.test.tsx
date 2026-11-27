@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { act, cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
@@ -6,6 +6,10 @@ import {
   type VocabularyEntry,
 } from '../../api/vocabulary'
 import type { SpeechPlayer } from '../../speech'
+import type {
+  SpeechTranslationListeners,
+  SpeechTranslationSession,
+} from '../../speech'
 import { PracticePage } from './PracticePage'
 
 const entries: VocabularyEntry[] = [
@@ -226,5 +230,94 @@ describe('PracticePage', () => {
     expect(within(state.parentElement!).getByText(
       'Practice needs at least two different English meanings.',
     )).toBeInTheDocument()
+  })
+
+  it('runs speaking practice without revealing the saved Korean before feedback', async () => {
+    let listeners: SpeechTranslationListeners | undefined
+    const session: SpeechTranslationSession = {
+      start: vi.fn(async (nextListeners) => {
+        listeners = nextListeners
+      }),
+      stop: vi.fn(async () => {}),
+      dispose: vi.fn(),
+    }
+    const user = userEvent.setup()
+    render(
+      <PracticePage
+        random={() => 0}
+        speechSessionFactory={() => session}
+      />,
+    )
+
+    await screen.findByText('여행', { selector: '.practice-question__prompt' })
+    await user.click(screen.getByRole('button', { name: 'Speaking' }))
+    expect(await screen.findByRole('heading', { name: 'travel' }))
+      .toBeInTheDocument()
+    expect(screen.queryByText('여행')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Start speaking' }))
+    expect(session.start).toHaveBeenCalledOnce()
+    expect(screen.getByRole('button', { name: 'Stop speaking' }))
+      .toBeInTheDocument()
+    await act(async () => {
+      listeners?.onFinal?.({
+        koreanText: '여행',
+        englishText: 'travel',
+      })
+    })
+
+    expect(await screen.findByText('100%')).toBeInTheDocument()
+    expect(screen.getAllByText('여행')).toHaveLength(2)
+    expect(screen.getByText('yeohaeng')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', {
+      name: 'Play saved Korean reference',
+    }))
+    expect(player.play).toHaveBeenCalledWith('여행')
+    expect(screen.getByRole('button', { name: 'Next prompt' })).toBeInTheDocument()
+  })
+
+  it('recovers cleanly when Azure rejects a stop request without a final result', async () => {
+    const session: SpeechTranslationSession = {
+      start: vi.fn(async () => {}),
+      stop: vi.fn(async () => {
+        throw 'recognizer already stopped'
+      }),
+      dispose: vi.fn(),
+    }
+    const user = userEvent.setup()
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    render(
+      <PracticePage
+        random={() => 0}
+        speechSessionFactory={() => session}
+      />,
+    )
+
+    await screen.findByText('여행', { selector: '.practice-question__prompt' })
+    await user.click(screen.getByRole('button', { name: 'Speaking' }))
+    await screen.findByRole('heading', { name: 'travel' })
+    await user.click(screen.getByRole('button', { name: 'Start speaking' }))
+    await user.click(screen.getByRole('button', { name: 'Stop speaking' }))
+
+    expect(await screen.findByText(/No final translation was received/))
+      .toBeInTheDocument()
+    expect(screen.queryByText('Speech recognition could not stop.'))
+      .not.toBeInTheDocument()
+    expect(warning).toHaveBeenCalled()
+  })
+
+  it('excludes speaking prompts that have selected tags', async () => {
+    const user = userEvent.setup()
+    render(<PracticePage random={() => 0} />)
+
+    await screen.findByText('여행', { selector: '.practice-question__prompt' })
+    await user.click(screen.getByRole('button', { name: 'Speaking' }))
+    expect(await screen.findByRole('heading', { name: 'travel' }))
+      .toBeInTheDocument()
+
+    await user.click(screen.getByRole('checkbox', { name: 'activity' }))
+
+    expect(screen.queryByRole('heading', { name: 'travel' })).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'book' })).toBeInTheDocument()
   })
 })

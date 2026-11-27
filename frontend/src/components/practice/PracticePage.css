@@ -3,6 +3,24 @@
   align-items: end;
 }
 
+.practice-mode {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  background: rgb(255 255 255 / 70%);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+}
+
+.practice-mode button {
+  border-color: transparent;
+}
+
+.practice-mode button.active {
+  color: white;
+  background: var(--green);
+}
+
 .practice-stats {
   display: flex;
   gap: 0.65rem;
@@ -10,6 +28,11 @@
   background: rgb(255 255 255 / 70%);
   border: 1px solid var(--border);
   border-radius: 0.8rem;
+}
+
+.practice-stats--choice {
+  width: fit-content;
+  margin: 0 0 1rem auto;
 }
 
 .practice-stats span {
@@ -179,6 +202,189 @@
   border-color: #e9b7aa;
 }
 
+.speaking-practice {
+  display: grid;
+  gap: 1rem;
+}
+
+.speaking-filters {
+  padding: 0.8rem 1rem;
+  background: rgb(255 255 255 / 70%);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+}
+
+.speaking-filters legend {
+  padding: 0 0.35rem;
+  color: var(--muted-text);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.speaking-filters > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.85rem;
+}
+
+.speaking-filters label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.speaking-practice > .practice-stats {
+  width: fit-content;
+  margin-left: auto;
+}
+
+.speaking-card {
+  max-width: 54rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(1.2rem, 4vw, 2.4rem);
+  background: rgb(255 255 255 / 86%);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  box-shadow: 0 1rem 3rem rgb(51 45 35 / 6%);
+}
+
+.speaking-prompt {
+  margin: 0.4rem 0 1.5rem;
+  color: var(--green);
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1.15;
+}
+
+.speaking-actions {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.speaking-primary {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.speaking-status {
+  min-height: 1.5rem;
+  margin: 1rem 0 0;
+  color: var(--muted-text);
+}
+
+.speaking-interim {
+  margin: 0.75rem 0 0;
+  color: var(--ink);
+  font: 600 1.35rem/1.5 var(--korean-font);
+}
+
+.speaking-error {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #e9b7aa;
+  border-radius: 0.65rem;
+}
+
+.speaking-result {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.2rem;
+  margin-top: 1.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
+}
+
+.speaking-score {
+  display: grid;
+  width: 8.5rem;
+  height: 8.5rem;
+  align-content: center;
+  color: #245342;
+  text-align: center;
+  background: var(--green-soft);
+  border: 0.35rem solid #74a08f;
+  border-radius: 50%;
+}
+
+.speaking-score strong {
+  font-size: 2rem;
+}
+
+.speaking-score span {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.speaking-score--developing,
+.speaking-score--try-again {
+  color: #7b5429;
+  background: #fff6df;
+  border-color: #d8ae61;
+}
+
+.speaking-result dl {
+  margin: 0;
+}
+
+.speaking-result dl div + div {
+  margin-top: 0.8rem;
+}
+
+.speaking-result dt {
+  color: var(--muted-text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.speaking-result dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.1rem;
+}
+
+.speaking-result dd[lang="ko"] {
+  font-family: var(--korean-font);
+}
+
+.speaking-reference {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.speaking-reference [lang="ko"] {
+  font-family: var(--korean-font);
+}
+
+.speaking-reference__play {
+  display: inline-grid;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  place-items: center;
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+  border-radius: 50%;
+}
+
+.speaking-reference__play svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.speaking-result > button {
+  grid-column: 2;
+  justify-self: end;
+}
+
 @media (max-width: 64rem) {
   .practice-layout {
     grid-template-columns: 1fr;
@@ -202,6 +408,10 @@
     margin-top: 0.6rem;
   }
 
+  .practice-mode {
+    width: fit-content;
+  }
+
   .practice-answers {
     grid-template-columns: 1fr;
   }
@@ -220,5 +430,18 @@
   .practice-stats span {
     min-width: 0;
     flex: 1;
+  }
+
+  .speaking-result {
+    grid-template-columns: 1fr;
+  }
+
+  .speaking-score {
+    margin: 0 auto;
+  }
+
+  .speaking-result > button {
+    grid-column: 1;
+    justify-self: stretch;
   }
 }

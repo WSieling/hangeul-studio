@@ -29,7 +29,17 @@ builder.Services.AddSingleton<IDatabaseInitializer, SqliteSchemaInitializer>();
 builder.Services.AddScoped<IEntryRepository, SqliteEntryRepository>();
 builder.Services.Configure<AzureTranslatorOptions>(
     builder.Configuration.GetSection(AzureTranslatorOptions.SectionName));
+builder.Services.Configure<AzureSpeechOptions>(options =>
+{
+    options.Key = builder.Configuration["AZURE_SPEECH_KEY"];
+    options.Region = builder.Configuration["AZURE_SPEECH_REGION"];
+    options.TimeoutSeconds = builder.Configuration.GetValue(
+        "AzureTranslator:TimeoutSeconds",
+        10);
+});
 builder.Services.AddHttpClient(AzureTranslationService.HttpClientName, client =>
+    client.Timeout = Timeout.InfiniteTimeSpan);
+builder.Services.AddHttpClient(SpeechTokenEndpoints.HttpClientName, client =>
     client.Timeout = Timeout.InfiniteTimeSpan);
 builder.Services.AddScoped<ITranslationService, AzureTranslationService>();
 builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = true);
@@ -75,6 +85,7 @@ app.UseStaticFiles();
 
 app.MapVocabularyEndpoints();
 app.MapTranslationEndpoints();
+app.MapSpeechTokenEndpoints();
 app.MapFallbackToFile("index.html");
 
 app.Run();

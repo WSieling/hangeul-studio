@@ -174,6 +174,46 @@ practice session:
 At least two distinct English meanings are required. Practice progress is kept
 only for the current visit to the page and resets after leaving or refreshing.
 
+### Practice speaking
+
+Select **Speaking** on the Practice page to translate saved English prompts
+into spoken Korean. The app sends microphone audio directly from the browser
+to Azure Speech Translation, displays the recognized Korean and English
+back-translation, and calculates a local 0–100 similarity score against the
+original English prompt.
+
+Use **Exclude tags** to remove entries with selected tags from the speaking
+deck. Speaking practice cycles through every remaining entry once before
+reshuffling. Retry does not count toward the session average; **Next prompt**
+accepts the latest score.
+
+The score combines normalized English word overlap and character similarity.
+It provides consistent partial credit but is not a pronunciation score or a
+human semantic evaluation, so valid synonyms and alternate translations may
+score lower than expected. The saved Korean reference is hidden until the
+attempt is complete.
+
+Speaking practice requires microphone permission, the pinned Azure Speech
+browser SDK, and an Azure Speech resource. It uses the same configuration as
+the ClosedCaptions app:
+
+```powershell
+[Environment]::SetEnvironmentVariable('AZURE_SPEECH_KEY', '<your-key>', 'User')
+[Environment]::SetEnvironmentVariable('AZURE_SPEECH_REGION', '<your-region>', 'User')
+```
+
+Restart Hangeul Studio after changing these variables. Azure Translator remains
+configured separately through `AzureTranslator__Key`,
+`AzureTranslator__Endpoint`, and `AzureTranslator__Region`.
+
+Download or refresh the verified SDK asset with:
+
+```powershell
+.\scripts\Get-AzureSpeechSdk.ps1
+```
+
+Raw microphone audio is not stored by Hangeul Studio or written to SQLite.
+
 ### Import the Markdown vocabulary file
 
 With Hangeul Studio running, import `korean_current_vocab.md` using PowerShell 7:
